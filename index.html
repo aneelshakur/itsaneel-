@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>itsaneel</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      background: #000;
+      color: #66fcf1;
+      text-align: center;
+    }
+    video.background-video {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      z-index: -1;
+      filter: brightness(0.6);
+    }
+    .overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 0;
+    }
+    .content {
+      position: relative;
+      z-index: 1;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      padding: 20px;
+    }
+    .profile-img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #66fcf1;
+      box-shadow: 0 0 15px #45a29e;
+    }
+    h1 {
+      font-size: 3rem;
+      text-shadow: 0 0 10px #45a29e;
+    }
+    .links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .links a {
+      background: #1f2833;
+      color: #66fcf1;
+      text-decoration: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-weight: bold;
+      box-shadow: 0 0 8px #45a29e;
+      transition: 0.3s;
+    }
+    .links a:hover {
+      background: #66fcf1;
+      color: #0b0c10;
+      box-shadow: 0 0 15px #66fcf1;
+    }
+    audio { display: none; }
+  </style>
+</head>
+<body>
+
+<video autoplay muted loop class="background-video" id="bgVideo">
+  <source src="https://cdn.discordapp.com/attachments/910464690654229899/1110093641471994004/xxxtentacion-animated.mp4" type="video/mp4" />
+</video>
+
+<div class="overlay"></div>
+
+<div class="content">
+  <img src="https://i.postimg.cc/hvg6fHyR/Screenshot-2025-08-05-131444.png" alt="Profile Picture" class="profile-img" />
+  <h1>itsaneel</h1>
+  <div class="links">
+    <a href="https://discord.com/users/8qe2" target="_blank">Discord</a>
+    <a href="https://www.tiktok.com/@aneelshkr" target="_blank">TikTok</a>
+    <a href="https://open.spotify.com/user/316fdmb63upokwopsxmyl4nb55je" target="_blank">Spotify</a>
+  </div>
+</div>
+
+<audio id="bgMusic" autoplay>
+  <source src="https://cdn.discordapp.com/attachments/1147479242024142909/1246854213628043304/moonlight-15s.mp3" type="audio/mpeg" />
+</audio>
+
+<script>
+  const music = document.getElementById("bgMusic");
+  const video = document.getElementById("bgVideo");
+
+  function loopMedia() {
+    music.currentTime = 0;
+    video.currentTime = 0;
+    music.play();
+    video.play();
+  }
+
+  music.addEventListener("timeupdate", () => {
+    if (music.currentTime >= 15) loopMedia();
+  });
+</script>
+
+</body>
+</html>
